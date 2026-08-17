@@ -1,6 +1,7 @@
 package ru.labs;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -47,6 +48,16 @@ public class StudentService {
                 .filter(s -> calculator.average(s.getGrades()) < GradeCalculator.PASS_THRESHOLD)
                 .map(Student::getName)
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Улучшение (Задание 4): найти студента с наивысшим средним баллом.
+     */
+    public Optional<Student> topStudent() {
+        return repository.findAll().stream()
+                .max((a, b) -> Double.compare(
+                        calculator.average(a.getGrades()),
+                        calculator.average(b.getGrades())));
     }
 
     public String buildReport() {
