@@ -16,7 +16,9 @@ package ru.labs;
 public class Main {
 
     public static void main(String[] args) {
-        StudentService service = new StudentService();
+        StudentRepository repository = new InMemoryStudentRepository();
+        GradeCalculator calculator = new GradeCalculator();
+        StudentService service = new StudentService(repository, calculator);
 
         Student alice = new Student("Иванова Алиса");
         alice.addGrade(5);
